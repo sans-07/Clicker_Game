@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker_Game</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="interactiveCanvas"></canvas>
+
+    <div id="shop-dropdown-container">
+        <button id="shopBtn" class="shop-toggle-btn">Shop</button>
+        <div id="shop-panel" class="hidden">
+            <div id="shop-upgrades">
+                <button id="clickUpgradeBtn" class="shop-upgrade-btn">Upgrade Click</button>
+                <button id="autoClickUpgradeBtn" class="shop-upgrade-btn">Buy Auto Clicker</button>
+                <button id="critUpgradeBtn" class="shop-upgrade-btn">Upgrade Crit Chance</button>
+                <button id="critDamageUpgradeBtn" class="shop-upgrade-btn">Upgrade Crit Damage</button>
+                <button id="goldenCircleUpgradeBtn" class="shop-upgrade-btn">Upgrade Golden Circle</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div id="score-container">
+            <p>Score: <span id="score">0</span></p>
+            <p id="pps-display">PPS: <span id="pps">0</span> | Crit: <span id="crit-chance">0</span>% / <span id="crit-damage">10</span>x</p>
+        </div>
+        <div id="clicker-container">
+            <div id="clicker"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

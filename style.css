@@ -1,0 +1,120 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #111;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none; /* 텍스트 드래그 방지 */
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1; 
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+#score-container {
+    /* game-container의 자식으로 중앙 정렬 */
+    font-size: 2em;
+    margin-bottom: 20px; /* 클릭 버튼과의 간격 */
+}
+
+#pps-display {
+    font-size: 0.6em;
+    color: #aaa;
+}
+
+#clicker {
+    width: 150px;
+    height: 150px;
+    background-color: hsl(200, 100%, 50%);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+#clicker:active {
+    transform: scale(0.9);
+}
+
+/* 골든 서클 스타일 */
+#clicker.golden {
+    background-color: hsl(50, 100%, 60%);
+    box-shadow: 0 0 30px hsl(50, 100%, 70%);
+}
+
+/* 상점 버튼*/
+.shop-toggle-btn {
+    padding: 15px 30px;
+    font-size: 1.2em; /* 큼직한 폰트 사이즈(이래야 ㄹㅇ 보기편함) */
+    font-weight: bold;
+    background-color: #333;
+    color: white;
+    border: 2px solid #555;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.shop-toggle-btn:hover {
+    background-color: #444;
+}
+
+/* 상점 내부 업그레이드 버튼 */
+.shop-upgrade-btn {
+    padding: 12px 25px;
+    font-size: 1em;
+    background-color: #333;
+    color: white;
+    border: 2px solid #555;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    min-width: 220px;
+    text-align: center;
+}
+
+.shop-upgrade-btn:hover {
+    background-color: #444;
+}
+
+.shop-upgrade-btn:disabled {
+    background-color: #222;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* 드롭다운 상점 스타일 */
+#shop-dropdown-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+}
+
+#shop-panel {
+    position: absolute;
+    top: 110%; 
+    left: 0;
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hidden {
+    display: none !important; /*!important이거 없으면 display: flex;가 이겨서 최우선 명령 추가 나중에 수정 ㄱㄴ하면 바꾸기 */
+}
